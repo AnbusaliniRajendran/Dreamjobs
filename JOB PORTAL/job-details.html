@@ -1,0 +1,29 @@
+<body>
+  <header class="navbar sticky">...</header>
+
+  <section class="job-detail">
+    <h2>Frontend Developer</h2>
+    <p>Full job description goes here...</p>
+
+    <form id="resumeForm">
+      <label>Name: <input type="text" id="name" required /></label>
+      <label>Email: <input type="email" id="email" required /></label>
+      <label>Upload Resume:
+        <input type="file" id="resume" accept=".pdf,.doc,.docx" required />
+      </label>
+      <button type="submit">Apply</button>
+    </form>
+  </section>
+
+  <script>
+    document.getElementById("resumeForm").onsubmit = function (e) {
+      e.preventDefault();
+      const file = document.getElementById("resume").files[0];
+      if (!file) return alert("Resume required");
+      const validTypes = ["application/pdf", "application/msword", "application/vnd.openxmlformats-officedocument.wordprocessingml.document"];
+      if (!validTypes.includes(file.type)) return alert("Invalid file type");
+      if (file.size > 2 * 1024 * 1024) return alert("File too large");
+      alert("Application submitted!");
+    };
+  </script>
+</body>
